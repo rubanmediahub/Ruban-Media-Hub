@@ -7,6 +7,11 @@
 
 <title>Ruban Media Hub</title>
 
+<meta name="description" content="Welcome to Ruban Media Hub. Explore the latest updates in news, entertainment, gallery and more.">
+
+<!-- Preferred website URL: Cloudflare Pages -->
+<link rel="canonical" href="https://rubanmediahub.pages.dev/">
+
 <style>
 * {
   box-sizing: border-box;
@@ -102,8 +107,12 @@ h2 {
 }
 
 @keyframes glow {
-  from { box-shadow: 0 0 10px orange; }
-  to { box-shadow: 0 0 35px gold; }
+  from {
+    box-shadow: 0 0 10px orange;
+  }
+  to {
+    box-shadow: 0 0 35px gold;
+  }
 }
 
 hr {
@@ -122,12 +131,21 @@ hr {
   animation: diyaGlow 1.5s infinite alternate;
 }
 
-.left { left: 15px; }
-.right { right: 15px; }
+.left {
+  left: 15px;
+}
+
+.right {
+  right: 15px;
+}
 
 @keyframes diyaGlow {
-  from { filter: drop-shadow(0 0 5px orange); }
-  to { filter: drop-shadow(0 0 22px gold); }
+  from {
+    filter: drop-shadow(0 0 5px orange);
+  }
+  to {
+    filter: drop-shadow(0 0 22px gold);
+  }
 }
 
 footer {
@@ -142,9 +160,18 @@ footer {
 
 /* Mobile */
 @media(max-width:600px) {
-  header h1 { font-size: 23px; }
-  nav a { padding: 8px 10px; margin: 3px; }
-  .diwali-banner h2 { font-size: 25px; }
+  header h1 {
+    font-size: 23px;
+  }
+
+  nav a {
+    padding: 8px 10px;
+    margin: 3px;
+  }
+
+  .diwali-banner h2 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -158,11 +185,11 @@ footer {
   <h1>Ruban Media Hub</h1>
 
   <nav>
-    <a href="index.html">Home</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="entertainment.html">Entertainment</a>
-    <a href="news.html">News</a>
-    <a href="contact.html">Contact</a>
+    <a href="/">Home</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/entertainment">Entertainment</a>
+    <a href="/news">News</a>
+    <a href="/contact">Contact</a>
   </nav>
 </header>
 
@@ -170,8 +197,10 @@ footer {
 
   <div class="logo">
     <img src="RUBAN MEDIA HUB.png"
-         width="100" height="50"
+         width="100"
+         height="50"
          alt="Ruban Media Hub logo">
+
     <h2>Our Logo</h2>
   </div>
 
@@ -184,8 +213,15 @@ footer {
 
   <div class="diwali-banner">
     <h2>🪔 Happy Diwali! 🪔</h2>
-    <p>May the festival of lights bring happiness, prosperity and success to everyone.</p>
-    <p>✨ Celebrate the Light. Spread the Joy. ✨</p>
+
+    <p>
+      May the festival of lights bring happiness,
+      prosperity and success to everyone.
+    </p>
+
+    <p>
+      ✨ Celebrate the Light. Spread the Joy. ✨
+    </p>
   </div>
 
   <hr>
@@ -225,6 +261,7 @@ function resize() {
 
   canvas.width = W * dpr;
   canvas.height = H * dpr;
+
   canvas.style.width = W + "px";
   canvas.style.height = H + "px";
 
@@ -250,12 +287,19 @@ class Rocket {
     this.y = H + 10;
     this.targetY = H * (0.12 + Math.random() * 0.4);
     this.speed = 5 + Math.random() * 3;
-    this.color = colors[Math.floor(Math.random() * colors.length)];
+
+    this.color = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+
     this.trail = [];
   }
 
   update() {
-    this.trail.push({x:this.x, y:this.y});
+    this.trail.push({
+      x: this.x,
+      y: this.y
+    });
 
     if (this.trail.length > 8) {
       this.trail.shift();
@@ -268,19 +312,22 @@ class Rocket {
     ctx.beginPath();
 
     this.trail.forEach((p, i) => {
-      if (i === 0) ctx.moveTo(p.x,p.y);
-      else ctx.lineTo(p.x,p.y);
+      if (i === 0) {
+        ctx.moveTo(p.x, p.y);
+      } else {
+        ctx.lineTo(p.x, p.y);
+      }
     });
 
     ctx.stroke();
 
     ctx.fillStyle = "#fff";
     ctx.beginPath();
-    ctx.arc(this.x,this.y,3,0,Math.PI*2);
+    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
     ctx.fill();
 
     if (this.y <= this.targetY) {
-      explode(this.x,this.y,this.color);
+      explode(this.x, this.y, this.color);
       return false;
     }
 
@@ -289,20 +336,21 @@ class Rocket {
 }
 
 class Particle {
-  constructor(x,y,color) {
+  constructor(x, y, color) {
     this.x = x;
     this.y = y;
-    const angle = Math.random()*Math.PI*2;
-    const speed = Math.random()*6+1;
 
-    this.vx = Math.cos(angle)*speed;
-    this.vy = Math.sin(angle)*speed;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 6 + 1;
+
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
 
     this.alpha = 1;
     this.color = color;
-    this.size = Math.random()*2.5+1;
+    this.size = Math.random() * 2.5 + 1;
     this.gravity = 0.045;
-    this.decay = 0.007 + Math.random()*0.009;
+    this.decay = 0.007 + Math.random() * 0.009;
   }
 
   update() {
@@ -315,34 +363,37 @@ class Particle {
 
     this.alpha -= this.decay;
 
-    ctx.globalAlpha = Math.max(0,this.alpha);
+    ctx.globalAlpha = Math.max(0, this.alpha);
     ctx.fillStyle = this.color;
     ctx.shadowBlur = 12;
     ctx.shadowColor = this.color;
 
     ctx.beginPath();
-    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
     ctx.fill();
 
     return this.alpha > 0;
   }
 }
 
-function explode(x,y,color) {
-  const count = 130 + Math.floor(Math.random()*100);
+function explode(x, y, color) {
+  const count = 130 + Math.floor(Math.random() * 100);
 
-  for(let i=0;i<count;i++) {
-    particles.push(new Particle(x,y,color));
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle(x, y, color));
   }
 
   // Secondary smaller bursts
-  for(let i=0;i<3;i++) {
-    const a = Math.random()*Math.PI*2;
-    particles.push(new Particle(
-      x + Math.cos(a)*25,
-      y + Math.sin(a)*25,
-      "#ffd700"
-    ));
+  for (let i = 0; i < 3; i++) {
+    const a = Math.random() * Math.PI * 2;
+
+    particles.push(
+      new Particle(
+        x + Math.cos(a) * 25,
+        y + Math.sin(a) * 25,
+        "#ffd700"
+      )
+    );
   }
 }
 
@@ -351,11 +402,14 @@ function launchRocket() {
     rockets.push(new Rocket());
   }
 
-  setTimeout(launchRocket, 450 + Math.random()*900);
+  setTimeout(
+    launchRocket,
+    450 + Math.random() * 900
+  );
 }
 
 function animate() {
-  ctx.clearRect(0,0,W,H);
+  ctx.clearRect(0, 0, W, H);
 
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
