@@ -1,431 +1,116 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ruban Media Hub</title>
-
-<meta name="description" content="Welcome to Ruban Media Hub. Explore the latest updates in news, entertainment, gallery and more.">
-
-<!-- Preferred website URL: Cloudflare Pages -->
-<link rel="canonical" href="https://rubanmediahub.pages.dev/">
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101020;
-  color: white;
-  overflow-x: hidden;
-}
-
-#fireworks {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
-
-header {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 25px 10px;
-  background: linear-gradient(135deg,#171717,#3b2100);
-  border-bottom: 2px solid gold;
-  box-shadow: 0 0 25px orange;
-}
-
-header h1 {
-  color: gold;
-  font-size: 30px;
-  text-shadow: 0 0 15px orange;
-}
-
-nav {
-  margin-top: 15px;
-}
-
-nav a {
-  display: inline-block;
-  color: white;
-  background: #444;
-  text-decoration: none;
-  padding: 10px 15px;
-  margin: 5px;
-  border-radius: 5px;
-  transition: .3s;
-}
-
-nav a:hover {
-  background: #d8660a;
-  box-shadow: 0 0 15px orange;
-}
-
-main {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 40px 20px 100px;
-  min-height: 75vh;
-}
-
-.logo img {
-  object-fit: contain;
-}
-
-h2 {
-  color: gold;
-}
-
-.diwali-banner {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 25px;
-  border: 2px solid gold;
-  border-radius: 15px;
-  background: linear-gradient(135deg,#650e00,#a52a00,#4d0900);
-  box-shadow: 0 0 25px orange;
-  animation: glow 2s infinite alternate;
-}
-
-.diwali-banner h2 {
-  font-size: 32px;
-  color: #ffe47a;
-}
-
-.diwali-banner p {
-  color: white;
-}
-
-@keyframes glow {
-  from {
-    box-shadow: 0 0 10px orange;
-  }
-  to {
-    box-shadow: 0 0 35px gold;
-  }
-}
-
-hr {
-  border: none;
-  border-top: 1px solid gold;
-  max-width: 700px;
-  margin: 25px auto;
-}
-
-.diya {
-  position: fixed;
-  bottom: 10px;
-  font-size: 45px;
-  z-index: 3;
-  pointer-events: none;
-  animation: diyaGlow 1.5s infinite alternate;
-}
-
-.left {
-  left: 15px;
-}
-
-.right {
-  right: 15px;
-}
-
-@keyframes diyaGlow {
-  from {
-    filter: drop-shadow(0 0 5px orange);
-  }
-  to {
-    filter: drop-shadow(0 0 22px gold);
-  }
-}
-
-footer {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  background: #171717;
-  color: gold;
-  padding: 12px;
-  border-top: 1px solid gold;
-}
-
-/* Mobile */
-@media(max-width:600px) {
-  header h1 {
-    font-size: 23px;
-  }
-
-  nav a {
-    padding: 8px 10px;
-    margin: 3px;
-  }
-
-  .diwali-banner h2 {
-    font-size: 25px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071321">
+  <title>Ruban Media Hub</title>
+  <!-- Homepage-only Christmas stylesheet. It is isolated from other site CSS. -->
+  <link rel="stylesheet" href="christmas-home.css">
 </head>
+<body class="christmas-home">
+  <div class="winter-scene" aria-hidden="true"></div>
+  <canvas id="christmas-snow" aria-hidden="true"></canvas>
 
-<body>
+  <header class="christmas-header">
+    <a class="brand" href="index.html" aria-label="Ruban Media Hub home">
+      <span class="brand-hat" aria-hidden="true">🎅</span>
+      <span class="brand-ruban">Ruban</span> <span class="brand-media">Media Hub</span>
+    </a>
+    <nav class="christmas-nav" aria-label="Main navigation">
+      <a class="active" href="index.html">⌂ <span>Home</span></a>
+      <a href="gallery.html">▧ <span>Gallery</span></a>
+      <a href="entertainment.html">▶ <span>Entertainment</span></a>
+      <a href="news.html">▤ <span>News</span></a>
+      <a href="contact.html">✉ <span>Contact</span></a>
+    </nav>
+  </header>
 
-<!-- Fireworks canvas -->
-<canvas id="fireworks"></canvas>
-
-<header>
-  <h1>Ruban Media Hub</h1>
-
-  <nav>
-    <a href="/">Home</a>
-    <a href="/gallery">Gallery</a>
-    <a href="/entertainment">Entertainment</a>
-    <a href="/news">News</a>
-    <a href="/contact">Contact</a>
-  </nav>
-</header>
-
-<main>
-
-  <div class="logo">
-    <img src="RUBAN MEDIA HUB.png"
-         width="100"
-         height="50"
-         alt="Ruban Media Hub logo">
-
-    <h2>Our Logo</h2>
-  </div>
-
-  <h2>Welcome to Ruban Media Hub</h2>
-
-  <p>
-    This is our homepage. Explore the latest updates
-    in entertainment, gallery, and news.
-  </p>
-
-  <div class="diwali-banner">
-    <h2>🪔 Happy Diwali! 🪔</h2>
-
-    <p>
-      May the festival of lights bring happiness,
-      prosperity and success to everyone.
-    </p>
-
-    <p>
-      ✨ Celebrate the Light. Spread the Joy. ✨
-    </p>
-  </div>
-
-  <hr>
-
-  <h2>ALL BREAKING NEWS</h2>
-
-  <hr>
-
-  <section id="breaking-news-headlines">
-    <section id="breaking-news">
-      <p></p>
+  <main class="christmas-main">
+    <section class="welcome-section" aria-labelledby="welcome-title">
+      <a class="logo-frame" href="index.html">
+        <img src="RUBAN MEDIA HUB.png" alt="Ruban Media Hub logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <span class="logo-fallback">RUBAN<br><b>MEDIA HUB</b></span>
+      </a>
+      <p class="eyebrow">Season's greetings</p>
+      <h1 id="welcome-title">Welcome to <span>Ruban Media Hub</span></h1>
+      <p class="welcome-copy">Your place for the latest updates in entertainment, gallery, and news.</p>
     </section>
-  </section>
 
-</main>
+    <section class="christmas-greeting" aria-label="Christmas greeting">
+      <span class="greeting-sprig" aria-hidden="true">❄ ✦ ❄</span>
+      <h2>Merry Christmas!</h2>
+      <p>May this Christmas bring happiness, peace and joy to everyone.</p>
+      <p class="greeting-tagline">✦ Celebrate the Season. Spread the Joy. ✦</p>
+    </section>
 
-<div class="diya left">🪔</div>
-<div class="diya right">🪔</div>
+    <section class="breaking-section" aria-labelledby="breaking-title">
+      <div class="section-divider"><span>✻</span></div>
+      <h2 id="breaking-title">ALL BREAKING NEWS</h2>
+      <div class="breaking-panel">
+        <span class="breaking-icon" aria-hidden="true">📢</span>
+        <div id="breaking-news-headlines">
+          <section id="breaking-news"><p>Latest breaking news will appear here.</p></section>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<footer>
-  <p>© 2026 Ruban Media Hub | All Rights Reserved</p>
-</footer>
+  <footer class="christmas-footer">
+    <span aria-hidden="true">❄</span>
+    <p>© 2026 Ruban Media Hub | All Rights Reserved</p>
+    <span aria-hidden="true">❄</span>
+  </footer>
 
-<script>
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
+  <script>
+    (() => {
+      const canvas = document.getElementById('christmas-snow');
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, flakes = [];
+      const flakeCount = Math.min(150, Math.floor(window.innerWidth / 8));
 
-let W, H;
-let particles = [];
-let rockets = [];
-
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  W = window.innerWidth;
-  H = window.innerHeight;
-
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-
-  canvas.style.width = W + "px";
-  canvas.style.height = H + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-window.addEventListener("resize", resize);
-resize();
-
-const colors = [
-  "#ff3030",
-  "#ffd700",
-  "#00e5ff",
-  "#ff69b4",
-  "#7fff00",
-  "#ff8c00",
-  "#ffffff"
-];
-
-class Rocket {
-  constructor() {
-    this.x = W * (0.1 + Math.random() * 0.8);
-    this.y = H + 10;
-    this.targetY = H * (0.12 + Math.random() * 0.4);
-    this.speed = 5 + Math.random() * 3;
-
-    this.color = colors[
-      Math.floor(Math.random() * colors.length)
-    ];
-
-    this.trail = [];
-  }
-
-  update() {
-    this.trail.push({
-      x: this.x,
-      y: this.y
-    });
-
-    if (this.trail.length > 8) {
-      this.trail.shift();
-    }
-
-    this.y -= this.speed;
-
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-
-    this.trail.forEach((p, i) => {
-      if (i === 0) {
-        ctx.moveTo(p.x, p.y);
-      } else {
-        ctx.lineTo(p.x, p.y);
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        flakes = Array.from({ length: flakeCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 1 + Math.random() * 2.7,
+          speed: .45 + Math.random() * 1.35,
+          drift: -.35 + Math.random() * .7,
+          opacity: .35 + Math.random() * .6
+        }));
       }
-    });
 
-    ctx.stroke();
-
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (this.y <= this.targetY) {
-      explode(this.x, this.y, this.color);
-      return false;
-    }
-
-    return true;
-  }
-}
-
-class Particle {
-  constructor(x, y, color) {
-    this.x = x;
-    this.y = y;
-
-    const angle = Math.random() * Math.PI * 2;
-    const speed = Math.random() * 6 + 1;
-
-    this.vx = Math.cos(angle) * speed;
-    this.vy = Math.sin(angle) * speed;
-
-    this.alpha = 1;
-    this.color = color;
-    this.size = Math.random() * 2.5 + 1;
-    this.gravity = 0.045;
-    this.decay = 0.007 + Math.random() * 0.009;
-  }
-
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-
-    this.vy += this.gravity;
-    this.vx *= 0.985;
-    this.vy *= 0.985;
-
-    this.alpha -= this.decay;
-
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.fillStyle = this.color;
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = this.color;
-
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-
-    return this.alpha > 0;
-  }
-}
-
-function explode(x, y, color) {
-  const count = 130 + Math.floor(Math.random() * 100);
-
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle(x, y, color));
-  }
-
-  // Secondary smaller bursts
-  for (let i = 0; i < 3; i++) {
-    const a = Math.random() * Math.PI * 2;
-
-    particles.push(
-      new Particle(
-        x + Math.cos(a) * 25,
-        y + Math.sin(a) * 25,
-        "#ffd700"
-      )
-    );
-  }
-}
-
-function launchRocket() {
-  if (rockets.length < 5) {
-    rockets.push(new Rocket());
-  }
-
-  setTimeout(
-    launchRocket,
-    450 + Math.random() * 900
-  );
-}
-
-function animate() {
-  ctx.clearRect(0, 0, W, H);
-
-  ctx.globalAlpha = 1;
-  ctx.shadowBlur = 0;
-
-  rockets = rockets.filter(r => r.update());
-  particles = particles.filter(p => p.update());
-
-  ctx.globalAlpha = 1;
-  ctx.shadowBlur = 0;
-
-  requestAnimationFrame(animate);
-}
-
-animate();
-launchRocket();
-</script>
-
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const flake of flakes) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
+          ctx.shadowColor = 'rgba(210,235,255,.7)';
+          ctx.shadowBlur = 5;
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fill();
+          flake.y += flake.speed;
+          flake.x += flake.drift + Math.sin(flake.y * .008) * .25;
+          if (flake.y > height + 5) { flake.y = -5; flake.x = Math.random() * width; }
+          if (flake.x < -5) flake.x = width + 5;
+          if (flake.x > width + 5) flake.x = -5;
+        }
+        ctx.shadowBlur = 0;
+        if (!reduceMotion) requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      draw();
+    })();
+  </script>
 </body>
 </html>
