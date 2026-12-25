@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061326"/><stop offset=".58" stop-color="#173554"/><stop offset="1" stop-color="#7895ad"/></linearGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#e5f2fa"/><stop offset="1" stop-color="#819db7"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#fff2a8"/><stop offset="1" stop-color="#e98a26"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#68432f"/><stop offset="1" stop-color="#211d27"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="pine"><path d="M0 0 L-95 145 H-48 L-125 255 H-58 L-145 370 H145 L58 255 H125 L48 145 H95Z" fill="#0a302e" stroke="#9bb7c0" stroke-width="5"/><path d="M0 0 L-95 145 H-48 L-125 255 H-58 L-145 370 H145 L58 255 H125 L48 145 H95Z" fill="none" stroke="#eaf6ff" stroke-width="8" stroke-dasharray="1 125"/><path d="M0 370 V430" stroke="#4a3028" stroke-width="27"/></g>
+ <g id="house"><path d="M0 115 L130 0 260 115 V300 H0Z" fill="url(#wood)" stroke="#d9e6ed" stroke-width="9"/><path d="M-18 120 L130 -15 278 120" fill="none" stroke="#eef7ff" stroke-width="28" stroke-linejoin="round"/><path d="M24 135 H236 V300 H24Z" fill="#56382f"/><rect x="48" y="158" width="54" height="75" rx="4" fill="url(#window)" stroke="#36251f" stroke-width="10"/><path d="M75 158 V233 M48 195 H102" stroke="#754329" stroke-width="7"/><rect x="158" y="158" width="54" height="75" rx="4" fill="url(#window)" stroke="#36251f" stroke-width="10"/><path d="M185 158 V233 M158 195 H212" stroke="#754329" stroke-width="7"/><rect x="105" y="220" width="52" height="80" fill="#2a2022" stroke="#d7b47a" stroke-width="5"/><path d="M130 220 V300" stroke="#d7b47a" stroke-width="4"/><path d="M0 115 Q130 95 260 115" fill="none" stroke="#fff" stroke-width="13"/></g>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1510" cy="190" r="105" fill="#fff0c8" opacity=".9" filter="url(#glow)"/><circle cx="1510" cy="190" r="94" fill="#f7e9c8"/>
+<g fill="#fff" opacity=".8"><circle cx="170" cy="130" r="3"/><circle cx="380" cy="250" r="2"/><circle cx="670" cy="120" r="3"/><circle cx="920" cy="220" r="2"/><circle cx="1180" cy="90" r="3"/><circle cx="1770" cy="310" r="2"/><circle cx="1350" cy="380" r="2"/><circle cx="250" cy="440" r="2"/><circle cx="1050" cy="420" r="3"/></g>
+<path d="M0 650 Q220 520 430 650 T850 625 T1280 650 T1920 600 V1080 H0Z" fill="#1a334b" opacity=".8"/>
+<!-- distant fir forest -->
+<g opacity=".8" transform="translate(0 330) scale(.7)"><use href="#pine" x="100" y="200"/><use href="#pine" x="350" y="130"/><use href="#pine" x="1510" y="170"/><use href="#pine" x="1770" y="100"/></g>
+<!-- cottages -->
+<g transform="translate(-65 480) scale(1.15)"><use href="#house"/></g>
+<g transform="translate(1450 430) scale(1.45)"><use href="#house"/></g>
+<g transform="translate(1160 600) scale(.72)"><use href="#house"/></g>
+<!-- decorated trees -->
+<g transform="translate(390 360) scale(.85)"><use href="#pine"/><g fill="#ffcb48" filter="url(#glow)"><circle cx="-42" cy="130" r="8"/><circle cx="50" cy="205" r="8"/><circle cx="-75" cy="270" r="8"/><circle cx="65" cy="320" r="8"/></g><path d="M0 -18 l-13 28 h26Z" fill="#ffd75e" filter="url(#glow)"/></g>
+<g transform="translate(1690 510) scale(.7)"><use href="#pine"/><g fill="#d92c38" filter="url(#glow)"><circle cx="-42" cy="130" r="9"/><circle cx="50" cy="205" r="9"/><circle cx="-75" cy="270" r="9"/></g></g>
+<!-- snow ground -->
+<path d="M0 820 Q250 760 470 830 T920 815 T1390 825 T1920 780 V1080 H0Z" fill="url(#snow)"/>
+<path d="M0 900 Q300 830 620 900 T1260 885 T1920 870 V1080 H0Z" fill="#d9e9f5" opacity=".7"/>
+<!-- lanterns -->
+<g filter="url(#glow)"><g transform="translate(170 420)"><path d="M0 -75 V-10" stroke="#302b2a" stroke-width="9"/><path d="M-28 -10 H28 L20 65 H-20Z" fill="#332b26" stroke="#d5b878" stroke-width="6"/><rect x="-14" y="4" width="28" height="44" fill="url(#window)"/></g><g transform="translate(1780 490)"><path d="M0 -75 V-10" stroke="#302b2a" stroke-width="9"/><path d="M-28 -10 H28 L20 65 H-20Z" fill="#332b26" stroke="#d5b878" stroke-width="6"/><rect x="-14" y="4" width="28" height="44" fill="url(#window)"/></g></g>
+<!-- snowman -->
+<g transform="translate(1550 780)"><circle cy="-55" r="58" fill="#f8fbff" stroke="#b8cbd8" stroke-width="5"/><circle cy="-145" r="42" fill="#fff" stroke="#b8cbd8" stroke-width="4"/><path d="M-43 -178 H43 L32 -194 H-32Z" fill="#171b27"/><rect x="-31" y="-225" width="62" height="52" rx="5" fill="#161a25"/><path d="M0 -140 L48 -128 L0 -118Z" fill="#e87a25"/><circle cx="-14" cy="-155" r="5" fill="#1b2630"/><circle cx="15" cy="-155" r="5" fill="#1b2630"/><path d="M-38 -102 Q0 -82 38 -102" fill="none" stroke="#b52835" stroke-width="18"/><path d="M-10 -90 L-5 -55" stroke="#b52835" stroke-width="13"/></g>
+<!-- subtle string lights -->
+<path d="M0 85 Q350 180 690 65 T1370 80 T1920 65" fill="none" stroke="#273c36" stroke-width="8"/>
+<g fill="#ffd66a" filter="url(#glow)"><circle cx="120" cy="105" r="8"/><circle cx="290" cy="135" r="7"/><circle cx="480" cy="125" r="8"/><circle cx="690" cy="75" r="7"/><circle cx="930" cy="88" r="8"/><circle cx="1160" cy="80" r="7"/><circle cx="1400" cy="95" r="8"/><circle cx="1630" cy="80" r="7"/><circle cx="1830" cy="73" r="8"/></g>
+</svg>
