@@ -4,20 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071321">
-  <title>Ruban Media Hub</title>
-  <!-- Homepage-only Christmas stylesheet. It is isolated from other site CSS. -->
-  <link rel="stylesheet" href="christmas-home.css">
+  <meta name="description" content="Welcome to 2027 with Ruban Media Hub — New Year, new vision, new possibilities.">
+  <title>Happy New Year 2027 | Ruban Media Hub</title>
+  <link rel="stylesheet" href="new-year-home.css">
 </head>
-<body class="christmas-home">
-  <div class="winter-scene" aria-hidden="true"></div>
-  <canvas id="christmas-snow" aria-hidden="true"></canvas>
-
-  <header class="christmas-header">
+<body class="new-year-home">
+  <header class="new-year-header">
     <a class="brand" href="index.html" aria-label="Ruban Media Hub home">
-      <span class="brand-hat" aria-hidden="true">🎅</span>
       <span class="brand-ruban">Ruban</span> <span class="brand-media">Media Hub</span>
     </a>
-    <nav class="christmas-nav" aria-label="Main navigation">
+    <nav class="new-year-nav" aria-label="Main navigation">
       <a class="active" href="index.html">⌂ <span>Home</span></a>
       <a href="gallery.html">▧ <span>Gallery</span></a>
       <a href="entertainment.html">▶ <span>Entertainment</span></a>
@@ -26,26 +22,38 @@
     </nav>
   </header>
 
-  <main class="christmas-main">
+  <main class="new-year-main">
     <section class="welcome-section" aria-labelledby="welcome-title">
       <a class="logo-frame" href="index.html">
         <img src="RUBAN MEDIA HUB.png" alt="Ruban Media Hub logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
         <span class="logo-fallback">RUBAN<br><b>MEDIA HUB</b></span>
       </a>
-      <p class="eyebrow">Season's greetings</p>
+      <p class="eyebrow">A fresh chapter begins</p>
       <h1 id="welcome-title">Welcome to <span>Ruban Media Hub</span></h1>
       <p class="welcome-copy">Your place for the latest updates in entertainment, gallery, and news.</p>
     </section>
 
-    <section class="christmas-greeting" aria-label="Christmas greeting">
-      <span class="greeting-sprig" aria-hidden="true">❄ ✦ ❄</span>
-      <h2>Merry Christmas!</h2>
-      <p>May this Christmas bring happiness, peace and joy to everyone.</p>
-      <p class="greeting-tagline">✦ Celebrate the Season. Spread the Joy. ✦</p>
+    <section class="new-year-greeting" aria-label="New Year 2027 greeting">
+      <p class="greeting-kicker">A new beginning • A brighter tomorrow</p>
+      <div class="year-number" aria-label="2027">2027</div>
+      <h2>Happy New Year!</h2>
+      <p class="greeting-message">May this year bring fresh opportunities, bold ideas, good health and success.</p>
+      <p class="greeting-tagline">✦ New Year. New Vision. New Possibilities. ✦</p>
+    </section>
+
+    <section class="motivation-section" aria-labelledby="motivation-title">
+      <p class="motivation-eyebrow">Make every day count</p>
+      <h2 id="motivation-title">Your 2027 Motivation</h2>
+      <div class="motivation-grid">
+        <article class="motivation-card"><span>01</span><h3>Dream Bigger</h3><p>Believe in your ideas. Give your biggest dreams a chance to grow.</p></article>
+        <article class="motivation-card"><span>02</span><h3>Keep Moving</h3><p>Small steps every day can lead to extraordinary achievements.</p></article>
+        <article class="motivation-card"><span>03</span><h3>Never Give Up</h3><p>Learn from every challenge, stay focused and keep moving forward.</p></article>
+      </div>
+      <p class="closing-line">Make 2027 the year you turn plans into progress.</p>
     </section>
 
     <section class="breaking-section" aria-labelledby="breaking-title">
-      <div class="section-divider"><span>✻</span></div>
+      <div class="section-divider"><span>✦</span></div>
       <h2 id="breaking-title">ALL BREAKING NEWS</h2>
       <div class="breaking-panel">
         <span class="breaking-icon" aria-hidden="true">📢</span>
@@ -56,61 +64,10 @@
     </section>
   </main>
 
-  <footer class="christmas-footer">
-    <span aria-hidden="true">❄</span>
-    <p>© 2026 Ruban Media Hub | All Rights Reserved</p>
-    <span aria-hidden="true">❄</span>
+  <footer class="new-year-footer">
+    <span aria-hidden="true">✦</span>
+    <p>© 2027 Ruban Media Hub | All Rights Reserved</p>
+    <span aria-hidden="true">✦</span>
   </footer>
-
-  <script>
-    (() => {
-      const canvas = document.getElementById('christmas-snow');
-      const ctx = canvas.getContext('2d');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let width = 0, height = 0, flakes = [];
-      const flakeCount = Math.min(150, Math.floor(window.innerWidth / 8));
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        canvas.style.width = width + 'px';
-        canvas.style.height = height + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        flakes = Array.from({ length: flakeCount }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          radius: 1 + Math.random() * 2.7,
-          speed: .45 + Math.random() * 1.35,
-          drift: -.35 + Math.random() * .7,
-          opacity: .35 + Math.random() * .6
-        }));
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (const flake of flakes) {
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
-          ctx.shadowColor = 'rgba(210,235,255,.7)';
-          ctx.shadowBlur = 5;
-          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-          ctx.fill();
-          flake.y += flake.speed;
-          flake.x += flake.drift + Math.sin(flake.y * .008) * .25;
-          if (flake.y > height + 5) { flake.y = -5; flake.x = Math.random() * width; }
-          if (flake.x < -5) flake.x = width + 5;
-          if (flake.x > width + 5) flake.x = -5;
-        }
-        ctx.shadowBlur = 0;
-        if (!reduceMotion) requestAnimationFrame(draw);
-      }
-      window.addEventListener('resize', resize, { passive: true });
-      resize();
-      draw();
-    })();
-  </script>
 </body>
 </html>
